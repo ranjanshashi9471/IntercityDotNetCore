@@ -1,3 +1,5 @@
+namespace TrainBooking.Api.DTOs.Train;
+
 public class ImportTrainInput
 {
     public int TrainNo { get; set; }

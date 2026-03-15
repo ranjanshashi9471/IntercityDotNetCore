@@ -1,4 +1,6 @@
 using TrainBooking.Api.Abstractions;
+using TrainBooking.Api.DTOs.Train;
+using TrainBooking.Api.Services.Interfaces;
 
 namespace TrainBooking.Api.Endpoints;
 
@@ -10,6 +12,7 @@ public sealed class TrainEndpoints : IEndpoint
 
         group.MapGet("/", GetAllTrains);
         group.MapPost("/search", GetTrainsBetweenStations);
+        group.MapGet("/getseats", GetSeatsAvailable);
     }
 
     private static async Task<IResult> GetTrainsBetweenStations(
@@ -24,6 +27,13 @@ public sealed class TrainEndpoints : IEndpoint
     private static async Task<IResult> GetAllTrains(ITrainService trainService)
     {
         var result = await trainService.GetAllTrains();
+
+        return Results.Ok(result);
+    }
+
+    private static async Task<IResult> GetSeatsAvailable(int trainId, DateOnly date, ITrainService trainService)
+    {
+        var result = await trainService.GetSeatsAvailableOnDatesClasswise(trainId, date);
 
         return Results.Ok(result);
     }

@@ -1,3 +1,7 @@
+using TrainBooking.Api.DTOs.Station;
+
+namespace TrainBooking.Api.Data.Repositories.Interfaces;
+
 public interface IStationRepository : IDisposable
 {
     // Define methods related to station operations here

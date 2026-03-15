@@ -1,8 +1,9 @@
-using Microsoft.EntityFrameworkCore;
 using TrainBooking.Api.Data;
-using TrainBooking.Api.Data.Models;
+using TrainBooking.Api.Data.Repositories.Interfaces;
 
-public class InfoRepository : IDisposable, IInfoRepository
+namespace TrainBooking.Api.Data.Repositories.Implementations;
+
+public class InfoRepository : IInfoRepository
 {
     private readonly AppDbContext _dbContext;
     private readonly ILogger<InfoRepository> _logger;
@@ -15,6 +16,7 @@ public class InfoRepository : IDisposable, IInfoRepository
 
     public void Dispose()
     {
+        _dbContext.Dispose();
         GC.SuppressFinalize(this);
     }
 }

@@ -1,4 +1,9 @@
-public sealed partial class CoachService : ICoachService, IDisposable
+using TrainBooking.Api.Data.Repositories.Interfaces;
+using TrainBooking.Api.DTOs.Coach;
+
+namespace TrainBooking.Api.Services.Interfaces;
+
+public sealed partial class CoachService : ICoachService
 {
     private readonly ICoachRepository _coachRepository;
 
@@ -14,43 +19,22 @@ public sealed partial class CoachService : ICoachService, IDisposable
 
     public async Task AddCoach(CoachDetail coachDetail)
     {
-        try
-        {
-            await _coachRepository.AddCoach(coachDetail);
-        }
-        catch (Exception)
-        {
-            throw;
-        }
+        await _coachRepository.AddCoach(coachDetail);
     }
 
     public async Task DeleteCoach(CoachDetail coachDetail)
     {
-        try
+        if (coachDetail == null || string.IsNullOrEmpty(coachDetail.CoachNumber))
         {
-            if (coachDetail == null || string.IsNullOrEmpty(coachDetail.CoachNumber))
-            {
-                throw new ArgumentException("Invalid coach details provided.");
-            }
+            throw new ArgumentException("Invalid coach details provided.");
+        }
 
-            await _coachRepository.DeleteCoach(coachDetail.CoachNumber);
-        }
-        catch (Exception)
-        {
-            throw;
-        }
+        await _coachRepository.DeleteCoach(coachDetail.CoachNumber);
     }
 
     public async Task<List<CoachDetail>> GetAllActiveCoachesAsync()
     {
-        try
-        {
-            return await _coachRepository.GetAllActiveCoachesAsync();
-        }
-        catch (Exception)
-        {
-            throw;
-        }
+        return await _coachRepository.GetAllActiveCoachesAsync();
     }
 
     public async Task<List<CoachDetail>> GetAllCoachesAsync()
@@ -60,18 +44,11 @@ public sealed partial class CoachService : ICoachService, IDisposable
 
     public Task UpdateCoach(CoachDetail coachDetail)
     {
-        try
+        if (coachDetail == null || string.IsNullOrEmpty(coachDetail.CoachNumber))
         {
-            if (coachDetail == null || string.IsNullOrEmpty(coachDetail.CoachNumber))
-            {
-                throw new ArgumentException("Invalid coach details provided.");
-            }
+            throw new ArgumentException("Invalid coach details provided.");
+        }
 
-            return _coachRepository.UpdateCoach(coachDetail);
-        }
-        catch (Exception)
-        {
-            throw;
-        }
+        return _coachRepository.UpdateCoach(coachDetail);
     }
 }

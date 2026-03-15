@@ -1,5 +1,7 @@
 using TrainBooking.Api.Data.Enums;
 
+namespace TrainBooking.Api.DTOs.Auth;
+
 public class RegisterRequest
 {
     public string Name { get; set; } = null!;

@@ -1,3 +1,5 @@
+namespace TrainBooking.Api.DTOs.Passenger;
+
 public class PassengerDetail
 {
     public int? PassengerId { get; set; }

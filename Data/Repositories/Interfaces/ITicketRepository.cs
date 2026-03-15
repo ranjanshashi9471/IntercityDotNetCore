@@ -1,4 +1,6 @@
-using TrainBooking.Api.Data.Models;
+using TrainBooking.Api.DTOs.Ticket;
+
+namespace TrainBooking.Api.Data.Repositories.Interfaces;
 
 public interface ITicketRepository
 {

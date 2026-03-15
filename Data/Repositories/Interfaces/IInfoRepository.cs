@@ -1,5 +1,5 @@
-using TrainBooking.Api.Data.Models;
+namespace TrainBooking.Api.Data.Repositories.Interfaces;
 
-public interface IInfoRepository
+public interface IInfoRepository : IDisposable
 {
 }

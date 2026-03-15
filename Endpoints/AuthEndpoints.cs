@@ -1,4 +1,6 @@
 using TrainBooking.Api.Abstractions;
+using TrainBooking.Api.DTOs.Auth;
+using TrainBooking.Api.Services.Interfaces;
 
 namespace TrainBooking.Api.Endpoints;
 

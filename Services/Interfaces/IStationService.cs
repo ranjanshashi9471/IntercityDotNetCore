@@ -1,3 +1,7 @@
+using TrainBooking.Api.DTOs.Station;
+
+namespace TrainBooking.Api.Services.Interfaces;
+
 public interface IStationService : IDisposable
 {
     public Task<List<StationDetail>> GetAllStations();

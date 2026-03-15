@@ -1,3 +1,7 @@
+using TrainBooking.Api.DTOs.Passenger;
+
+namespace TrainBooking.Api.DTOs.Ticket;
+
 public class TicketDetails
 {
     public string PNRNumber { get; set; }

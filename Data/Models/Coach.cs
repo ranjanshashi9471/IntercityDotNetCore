@@ -13,9 +13,10 @@ namespace TrainBooking.Api.Data.Models
         [MaxLength(10)]
         public string CoachNo { get; set; } = null!;
 
-        public required int ClassTypeId { get; set; }
+        [Required]
+        public int ClassTypeId { get; set; }
         [ForeignKey(nameof(ClassTypeId))]
-        public virtual ClassType? ClassType { get; set; }
+        public virtual ClassType ClassType { get; set; }
 
         public int TotalSeats { get; set; }
 

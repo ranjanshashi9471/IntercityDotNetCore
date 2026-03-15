@@ -1,4 +1,10 @@
-public class AuthService : IAuthService, IDisposable
+using TrainBooking.Api.DTOs.Auth;
+using TrainBooking.Api.Services.Interfaces;
+using TrainBooking.Api.Data.Repositories.Interfaces;
+
+namespace TrainBooking.Api.Services.Implementations;
+
+public class AuthService : IAuthService
 {
     private readonly IUserRepository _userRepository;
     private readonly IJwtService _jwtService;
@@ -14,37 +20,26 @@ public class AuthService : IAuthService, IDisposable
 
     public void Dispose()
     {
+        _userRepository.Dispose();
         GC.SuppressFinalize(this);
     }
 
     public async Task<AuthResponse> LoginAsync(LoginRequest request)
     {
-        try
-        {
-            var user = await _userRepository.GetByEmailAsync(request.Email);
+        var user = await _userRepository.GetByEmailAsync(request.Email);
 
-            if (user == null ||
-                !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
-            {
-                throw new UnauthorizedAccessException("Invalid credentials");
-            }
-
-            return new AuthResponse
-            {
-                Token = _jwtService.GenerateToken(user),
-                Role = user.UserType.ToString(),
-                Expiry = DateTime.UtcNow.AddHours(1)
-            };
-        }
-        catch (UnauthorizedAccessException)
+        if (user == null ||
+            !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
         {
-            return new AuthResponse
-            {
-                Token = "",
-                Role = null,
-                Expiry = null
-            };
+            throw new UnauthorizedAccessException("Invalid credentials");
         }
+
+        return new AuthResponse
+        {
+            Token = _jwtService.GenerateToken(user),
+            Role = user.UserType.ToString(),
+            Expiry = DateTime.UtcNow.AddHours(1)
+        };
     }
 
     public async Task RegisterAsync(RegisterRequest request)

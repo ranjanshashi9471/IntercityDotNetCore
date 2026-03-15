@@ -1,4 +1,8 @@
-public interface ICoachService
+using TrainBooking.Api.DTOs.Coach;
+
+namespace TrainBooking.Api.Services.Interfaces;
+
+public interface ICoachService : IDisposable
 {
     Task<List<CoachDetail>> GetAllCoachesAsync();
 

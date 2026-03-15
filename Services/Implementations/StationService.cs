@@ -1,3 +1,9 @@
+using TrainBooking.Api.Services.Interfaces;
+using TrainBooking.Api.Data.Repositories.Interfaces;
+using TrainBooking.Api.DTOs.Station;
+
+namespace TrainBooking.Api.Services.Implementations;
+
 public class StationService : IStationService
 {
     private readonly IStationRepository _stationRepository;

@@ -1,10 +1,10 @@
-using TrainBooking.Api;
+namespace TrainBooking.Api.DTOs.Coach;
 
 public class CoachDetail
 {
     public required string CoachNumber { get; set; }
 
-    public string? ClassType { get; set; }
+    public required string ClassType { get; set; }
 
     public int TotalSeats { get; set; }
 

@@ -1,3 +1,5 @@
-public interface IInfoService
+namespace TrainBooking.Api.Services.Interfaces;
+
+public interface IInfoService : IDisposable
 {
 }

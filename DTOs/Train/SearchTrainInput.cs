@@ -1,4 +1,4 @@
-using TrainBooking.Api;
+namespace TrainBooking.Api.DTOs.Train;
 
 public class SearchTrainInput
 {

@@ -1,3 +1,5 @@
+namespace TrainBooking.Api.DTOs.Route;
+
 public class RouteDetail
 {
     public string RouteNo { get; set; }

@@ -1,4 +1,8 @@
-public interface ICoachRepository
+using TrainBooking.Api.DTOs.Coach;
+
+namespace TrainBooking.Api.Data.Repositories.Interfaces;
+
+public interface ICoachRepository : IDisposable
 {
     public Task<List<CoachDetail>> GetCoachesByTrainNumber(int trainNumber);
 

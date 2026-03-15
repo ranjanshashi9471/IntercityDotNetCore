@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using TrainBooking.Api.Data;
+using TrainBooking.Api.Data.Repositories.Interfaces;
+
+namespace TrainBooking.Api.Data.Repositories.Implementations;
 
 public class UserRepository : IUserRepository
 {
@@ -20,5 +22,11 @@ public class UserRepository : IUserRepository
     {
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
+    }
+
+    public void Dispose()
+    {
+        _context.Dispose();
+        GC.SuppressFinalize(this);
     }
 }

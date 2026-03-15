@@ -1,4 +1,8 @@
-public class InfoService : IDisposable, IInfoService
+using TrainBooking.Api.Data.Repositories.Interfaces;
+
+namespace TrainBooking.Api.Services.Interfaces;
+
+public class InfoService : IInfoService
 {
     private readonly IInfoRepository _infoRepository;
     private readonly ILogger<InfoService> _logger;

@@ -1,3 +1,7 @@
+using TrainBooking.Api.DTOs.Route;
+
+namespace TrainBooking.Api.Data.Repositories.Interfaces;
+
 public interface IRouteRepository
 {
     Task<List<RouteDetail>> GetRoutesByTrainNumber(string trainNumber);

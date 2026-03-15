@@ -1,4 +1,4 @@
-using System.Numerics;
+namespace TrainBooking.Api.DTOs.Train;
 
 public class ExportTrainDetails
 {
@@ -19,15 +19,5 @@ public class ExportTrainDetails
     public TimeSpan JourneyTime { get; set; }
 
     public string? RouteNo { get; set; }
-}
 
-public class ImportTrainDetails
-{
-    public int TrainNo { get; set; }
-
-    public required string TrainName { get; set; }
-
-    public required string RouteNo { get; set; }
-
-    public required TimeSpan JourneyTime { get; set; }
 }

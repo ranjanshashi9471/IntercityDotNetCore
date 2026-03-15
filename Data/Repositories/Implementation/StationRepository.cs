@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using TrainBooking.Api.Data;
 using TrainBooking.Api.Data.Models;
+using TrainBooking.Api.DTOs.Station;
+using TrainBooking.Api.Data.Repositories.Interfaces;
+namespace TrainBooking.Api.Data.Repositories.Implementations;
 
 public class StationRepository : IStationRepository
 {

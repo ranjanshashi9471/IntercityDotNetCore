@@ -14,7 +14,7 @@ namespace TrainBooking.Api.Data.Models
         public TicketStatus Status { get; set; }
 
         [Required]
-        public DateTime DateOfJourney { get; set; }
+        public DateOnly DateOfJourney { get; set; }
 
         public double Fare { get; set; }
 
@@ -43,13 +43,11 @@ namespace TrainBooking.Api.Data.Models
         [ForeignKey(nameof(TrainNo))]
         public Train Train { get; set; } = null!;
 
-        [Required]
-        public string CoachNo { get; set; } = null!;
+        public string? CoachNo { get; set; } = null!;
         [ForeignKey(nameof(CoachNo))]
         public Coach Coach { get; set; } = null!;
 
-        [Required]
-        public int SeatNo { get; set; }
+        public int? SeatNo { get; set; }
         [ForeignKey(nameof(SeatNo))]
         public Seat Seat { get; set; } = null!;
 

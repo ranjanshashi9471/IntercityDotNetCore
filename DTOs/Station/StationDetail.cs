@@ -1,3 +1,5 @@
+namespace TrainBooking.Api.DTOs.Station;
+
 public class StationDetail
 {
     public string? StationCode { get; set; }

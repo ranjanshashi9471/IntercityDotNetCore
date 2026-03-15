@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using TrainBooking.Api.Data;
 using TrainBooking.Api.Data.Models;
+using TrainBooking.Api.DTOs.Train;
+using TrainBooking.Api.Data.Repositories.Interfaces;
 
 public class TrainRepository : ITrainRepository
 {
@@ -39,7 +41,7 @@ public class TrainRepository : ITrainRepository
 
     public Task<List<ExportTrainDetails>> GetAllTrains()
     {
-        return (from t in _dbContext.Trains.AsNoTracking()
+        return (from t in _dbContext.Trains
                 select new ExportTrainDetails
                 {
                     TrainNo = t.TrainNo,
@@ -52,37 +54,57 @@ public class TrainRepository : ITrainRepository
                 .ToListAsync();
     }
 
+    public async Task<List<SeatDTO>> GetBookedSeatCountAsync(int trainId, DateOnly date)
+    {
+        return await _dbContext.Tickets
+            .Where(t => t.TrainNo == trainId
+                && t.DateOfJourney == date
+                && t.Status == TrainBooking.Api.Data.Enums.TicketStatus.Confirmed
+                && t.CoachNo != null)
+            .GroupBy(t => t.Coach.ClassType.ClassTypeCode)
+            .Select(t => new SeatDTO
+            {
+                ClassType = t.Key,
+                Count = t.Count()
+            })
+            .ToListAsync();
+    }
+
+    public async Task<List<SeatDTO>> GetTotalSeatCountAsync(int trainId)
+    {
+        return await _dbContext.Coaches
+            .Where(c => c.IsActive == true && c.TrainNo == trainId)
+            .GroupBy(c => c.ClassType.ClassTypeCode)
+            .Select(c => new SeatDTO
+            {
+                ClassType = c.Key,
+                Count = c.Sum(g => g.TotalSeats)
+            })
+            .ToListAsync();
+    }
+
     public async Task<List<ExportTrainDetails>> GetTrainBetweeenStations(SearchTrainInput input)
     {
-        try
-        {
-            var trainDetails = await (from tsStart in _dbContext.Set<TrainSchedule>().AsNoTracking()
-                                      join tsEnd in _dbContext.Set<TrainSchedule>().AsNoTracking()
-                                        on tsStart.TrainNo equals tsEnd.TrainNo
-                                      where tsStart.StationCode == input.FromStation
-                                        && tsEnd.StationCode == input.ToStation
-                                        && tsStart.StopNo < tsEnd.StopNo
-                                      select new ExportTrainDetails
-                                      {
-                                          TrainNo = tsStart.TrainNo,
-                                          TrainName = tsStart.Train.TrainName,
-                                          StartStation = tsStart.StationCode,
-                                          EndStation = tsEnd.StationCode,
-                                          DepartureTime = tsStart.ADT,
-                                          ArrivalTime = tsEnd.AAT
-                                      }).ToListAsync();
-            return trainDetails;
-        }
-        catch (Exception ec)
-        {
-            _logger.LogCritical(eventId: 1002, ec, "Critical error in InfoRepository.GetTrainBetweeenStations");
-            throw;
-        }
+        return await (from tsStart in _dbContext.Set<TrainSchedule>()
+                      join tsEnd in _dbContext.Set<TrainSchedule>()
+                        on tsStart.TrainNo equals tsEnd.TrainNo
+                      where tsStart.StationCode == input.FromStation
+                        && tsEnd.StationCode == input.ToStation
+                        && tsStart.StopNo < tsEnd.StopNo
+                      select new ExportTrainDetails
+                      {
+                          TrainNo = tsStart.TrainNo,
+                          TrainName = tsStart.Train.TrainName,
+                          StartStation = tsStart.StationCode,
+                          EndStation = tsEnd.StationCode,
+                          DepartureTime = tsStart.ADT,
+                          ArrivalTime = tsEnd.AAT
+                      }).ToListAsync();
     }
 
     public async Task<ExportTrainDetails?> GetTrainByNumber(int trainNumber)
     {
-        return await (from t in _dbContext.Trains.AsNoTracking()
+        return await (from t in _dbContext.Trains
                       where t.TrainNo == trainNumber
                       select new ExportTrainDetails
                       {

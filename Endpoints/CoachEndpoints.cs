@@ -1,4 +1,6 @@
 using TrainBooking.Api.Abstractions;
+using TrainBooking.Api.DTOs.Coach;
+using TrainBooking.Api.Services.Interfaces;
 
 namespace TrainBooking.Api.Endpoints;
 
@@ -10,19 +12,14 @@ public class CoachEndpoints : IEndpoint
         var group = app.MapGroup("/api/coach")
                        .WithTags("Coach");
 
-        // GET: api/coach
         group.MapGet("/", GetAllCoaches);
 
-        // GET: api/coach/active
         group.MapGet("/active", GetActiveCoaches);
 
-        // POST: api/coach
         group.MapPost("/", AddCoach);
 
-        // PUT: api/coach
         group.MapPut("/", UpdateCoach);
 
-        // DELETE: api/coach
         group.MapDelete("/", DeleteCoach);
     }
 
