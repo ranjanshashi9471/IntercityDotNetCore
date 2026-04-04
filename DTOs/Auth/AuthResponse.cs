@@ -1,0 +1,8 @@
+namespace TrainBooking.Api.DTOs.Auth;
+
+public class AuthResponse
+{
+    public string? Token { get; set; } = null!;
+    public DateTime? Expiry { get; set; }
+    public string? Role { get; set; } = null!;
+}
